@@ -20,13 +20,14 @@ The tools run on Linux and macOS, and installing them needs [Go](https://go.dev/
 
 ### With p3bot
 
-Install the p3bot CLI, then let it manage itself and the other tools:
+Bootstrap the p3bot CLI, then use it to install the other tools:
 
 ```bash
-go install github.com/p3bot/p3bot/cmd/p3bot@latest
-p3bot install p3bot
+go run github.com/p3bot/p3bot/cmd/p3bot@latest install p3bot
 p3bot install kb
 ```
+
+Tools are installed to `~/.local/bin`, which needs to be on your `PATH`.
 
 p3bot support is being added tool by tool. If `p3bot install` reports `MANIFEST_MISSING`, use Go for that tool.
 
