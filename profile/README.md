@@ -16,27 +16,34 @@ CLI tools for AI agent workflows — context, tickets, shared knowledge, multi-a
 
 ## Install
 
-Via [Homebrew](https://github.com/p3bot/homebrew-tap) (Linux/macOS):
+The tools run on Linux and macOS, and installing them needs [Go](https://go.dev/doc/install).
 
-```bash
-brew tap p3bot/tap
-brew trust p3bot/tap
+### With p3bot
 
-brew install p3bot/tap/start
-brew install p3bot/tap/tk
-brew install p3bot/tap/kagi
-brew install p3bot/tap/snag
-brew install p3bot/tap/webctl
-```
-
-`p3bot`, `kb`, and `hotseat` have no formula or tagged release yet. Install the latest commit with Go:
+Install the p3bot CLI, then let it manage itself and the other tools:
 
 ```bash
 go install github.com/p3bot/p3bot/cmd/p3bot@latest
-go install github.com/p3bot/kb/cmd/kb@latest
-go install github.com/p3bot/hotseat/cmd/hotseat@latest
+p3bot install p3bot
+p3bot install kb
 ```
 
-`library` is a CUE module, not a Homebrew formula — install from the CUE Central Registry (see [library](https://github.com/p3bot/library)).
+p3bot support is being added tool by tool. If `p3bot install` reports `MANIFEST_MISSING`, use Go for that tool.
+
+### With Go
+
+```bash
+go install github.com/p3bot/start/cmd/start@latest
+go install github.com/p3bot/tk/cmd/tk@latest
+go install github.com/p3bot/kb/cmd/kb@latest
+go install github.com/p3bot/hotseat/cmd/hotseat@latest
+go install github.com/p3bot/kagi@latest
+go install github.com/p3bot/snag@latest
+go install github.com/p3bot/webctl/cmd/webctl@latest
+```
+
+Or clone a tool's repository and run `go install ./cmd/<tool>` in it (`go install .` for kagi).
+
+`library` is a CUE module, not a CLI. `start` fetches its modules from the CUE Central Registry (see [library](https://github.com/p3bot/library)).
 
 Public projects are [MPL-2.0](https://opensource.org/licenses/MPL-2.0).
